@@ -1,0 +1,61 @@
+enum UserType {
+  SUPER_ADMIN
+  USER
+}
+
+enum userStatus {
+  ACTIVE
+  INACTIVE
+}
+
+model User {
+  id               String    @id @default(uuid())
+  email            String    @unique
+  name             String?   @default("unknown")
+  profileImage     String?
+  twoFactorOtp     Int?
+  failedLoginCount Int       @default(0)
+  loginAttemptTime DateTime?
+
+  password           String?
+  verificationToken  String?
+  passwordResetToken String?
+  isVerified         Boolean    @default(false)
+  userStatus         userStatus @default(ACTIVE)
+  userType           UserType   @default(USER)
+  posts              Post[]
+
+  notificationSettings NotificationSettings[] @relation(name: "notificationSettingsUserIdRelation")
+  notifications        Notification[]         @relation(name: "notificationUserIdRelation")
+  subscriptions        Subscription[]         @relation(name: "userSubscriptionRelation")
+  roles                UserRole[]             @relation(name: "userRoleRelation")
+  pages                Page[]                 @relation(name: "userPageRelation")
+
+  workspaceMembership WorkspaceMembership[] @relation(name: "userIdMembershipRelation")
+  session             Session[]             @relation(name: "userSessionRelation")
+  messagesSent        Message[]             @relation("MessageSender")
+  messagesReceived    Message[]             @relation("MessageReceiver")
+  messageConnection   ConnectedUser[]       @relation(name: "connectedUserMessage")
+  feedbacks           Feedback[]            @relation(name: "feedbackUserRelation")
+
+  folder Folder[] @relation(name: "FolderUserRelation")
+  file   File[]   @relation(name: "FileUserRelation")
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+}
+
+model Session {
+  id     String @id @default(uuid())
+  user   User   @relation(name: "userSessionRelation", fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+
+  ipAddress String?
+
+  refreshToken       String?
+  refreshTokenExpiry DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

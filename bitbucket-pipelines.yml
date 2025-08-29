@@ -1,0 +1,116 @@
+image: node:20.15.1
+
+pipelines:
+  branches:
+    dev:
+      - step:
+          name: Build
+          caches:
+            - node
+          script:
+            - apt-get update && apt-get install -y zip
+            - corepack enable
+            - yarn install
+            - yarn prisma generate
+            - yarn build
+
+            - mkdir -p nest-starter-backend
+            - cp -r dist prisma public package.json yarn.lock nest-starter-backend/
+
+            - |
+              cat <<EOF > nest-starter-backend/.env
+              PORT=$PORT
+              DATABASE_URL=$ORIGINAL_DATABASE_URL
+              ACCESS_TOKEN_EXPIRY=$ACCESS_TOKEN_EXPIRY
+              MAIL_FROM_USER=$MAIL_FROM_USER
+              MAIL_FROM_EMAIL=$MAIL_FROM_EMAIL
+              SENTRY_URL=$SENTRY_URL
+              PRISMA_DEBUG=$PRISMA_DEBUG
+              AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+              AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+              AWS_REGION=$AWS_REGION
+              AWS_PUBLIC_BUCKET=$AWS_PUBLIC_BUCKET
+              AWS_SECURE_BUCKET=$AWS_SECURE_BUCKET
+              AWS_PUBLIC_BUCKET_URL=$AWS_PUBLIC_BUCKET_URL
+              SIGNED_URL_EXPIRY=$SIGNED_URL_EXPIRY
+              isS3Enabled=$isS3Enabled
+              RAZORPAY_KEY_ID=$RAZORPAY_KEY_ID
+              RAZORPAY_KEY_SECRET=$RAZORPAY_KEY_SECRET
+              RAZORPAY_WEBHOOK_SECRET=$RAZORPAY_WEBHOOK_SECRET
+              RAZORPAY_ACCOUNT_ID=$RAZORPAY_ACCOUNT_ID
+              DEFAULT_CURRENCY=$DEFAULT_CURRENCY
+              PAYMENT_COLLECTION_DATE=$PAYMENT_COLLECTION_DATE
+              GRPC_PORT=$GRPC_PORT
+              GRPC_CONNECTION_URL=$GRPC_CONNECTION_URL
+              CORS_ORIGIN=$CORS_ORIGIN
+              BACKEND_URL=$BACKEND_URL
+              FRONTEND_URL=$FRONTEND_URL
+              EOF
+              cat nest-starter-backend/.env
+            - zip -r nest-starter-backend.zip nest-starter-backend/
+
+          artifacts:
+            - nest-starter-backend.zip
+
+      - step:
+          name: Deploy dist to EC2
+          caches:
+            - node
+          script:
+            - pipe: atlassian/scp-deploy:1.5.2
+              variables:
+                SSH_USER: $USER
+                USER: $USER
+                SERVER: $SERVER
+                LOCAL_PATH: 'nest-starter-backend.zip'
+                REMOTE_PATH: $REMOTE_PATH
+
+            - pipe: atlassian/ssh-run:0.2.2
+              variables:
+                SSH_USER: $USER
+                SERVER: $SERVER
+                COMMAND: |
+                  echo "👉 Changing to remote path"
+                  cd $REMOTE_PATH &&
+
+                  echo "👉 Unzipping zip file"
+                  unzip -o nest-starter-backend.zip -d . &&
+
+                  echo "👉 Removing zip file"
+                  rm nest-starter-backend.zip
+
+                  # creates a separate sub-shell
+                  echo "👉 Starting deployment subshell"
+                  bash -c '
+                    #load bashrc where nvm initialization is present
+                    echo "🔧 Loading NVM environment"
+                    source ~/.bashrc
+
+                    #setting up nvm correctly
+                    echo "🔧 Exporting NVM_DIR"
+                    export NVM_DIR="/home/ubuntu/.nvm"
+
+                    echo "🔧 Sourcing nvm.sh"
+                    [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+
+                    #setting path where nvm installs node and pm2
+                    echo "🔧 Setting PATH"
+                    export PATH="/home/ubuntu/.nvm/versions/node/v20.18.1/bin:$PATH"
+
+                    echo "📁 Changing to project directory"
+                    pwd
+                    cd $REMOTE_PATH/nest-starter-backend
+                    echo "🔍 DATABASE_URL: $REMOTE_PATH/nest-starter-backend"
+
+                    echo "📦 Installing dependencies"
+                    yarn install
+
+                    echo "⚙️ Running Prisma generate"
+                    yarn prisma generate
+
+                    echo "🚀 Running Prisma migrate deploy"
+                    yarn prisma migrate deploy
+
+                    echo "🔁 Restarting with PM2"
+                    pm2 restart nest-backend
+                  '

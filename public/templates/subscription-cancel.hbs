@@ -1,0 +1,24 @@
+{{> header}}
+
+<table width="100%" cellspacing="0" cellpadding="0" style="background-color: #f4f4f4; padding: 20px; font-family: Arial, sans-serif;">
+    <tr>
+        <td align="center">
+            <table width="600" cellspacing="0" cellpadding="0" style="background: #ffffff; padding: 20px; border-radius: 10px; box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); text-align: center;">
+                <tr>
+                    <td>
+                        <h2 style="color: #333; margin-bottom: 20px;">⚠️ Subscription Cancelled &amp; Refund Processed</h2>
+                        <p style="font-size: 16px; color: #555; line-height: 1.6;">Hi <span style="font-weight: bold; color: #d9534f;">{{name}}</span>,</p>
+                        <p style="font-size: 16px; color: #555; line-height: 1.6;">We&apos;re sorry to see you go! Your <span style="font-weight: bold; color: #d9534f;">{{planName}}</span> subscription has been cancelled.</p>
+
+                        <p style="font-size: 16px; color: #555; line-height: 1.6;">As per our refund policy, we have processed a refund of <span style="font-weight: bold; color: #28a745;">{{refundAmount}}</span> to your original payment method. The refund may take some time to reflect in your account.</p>
+                        <p style="font-size: 16px; color: #555; line-height: 1.6;">If you wish to subscribe again in the future, we&apos;d be happy to have you back!</p>
+                        <a href="{{reactivateLink}}" style="display: inline-block; padding: 12px 20px; background: #007bff; color: #ffffff; text-decoration: none; font-size: 16px; font-weight: bold; border-radius: 5px; margin-top: 15px;">Reactivate Subscription</a>
+                        <p style="margin-top: 20px; font-size: 12px; color: #777;">If you have any questions regarding your refund, feel free to contact our support team.</p>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+
+{{> footer}}

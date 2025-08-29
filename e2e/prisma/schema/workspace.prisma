@@ -1,0 +1,59 @@
+enum workspaceStatus {
+  ACTIVE
+  INACTIVE
+}
+
+model Workspace {
+  id                     String                   @id @default(uuid())
+  name                   String
+  createdAt              DateTime                 @default(now())
+  updatedAt              DateTime                 @updatedAt
+  deletedAt              DateTime?
+  workspaceStatus        workspaceStatus          @default(ACTIVE)
+  workspaceMembership    WorkspaceMembership[]    @relation(name: "workspaceIdMembershipRelation")
+  role                   Role[]                   @relation(name: "roleWorkspaceRelation")
+  media                  File[]                   @relation(name: "workspaceIdFileRelation")
+  folder                 Folder[]                 @relation(name: "workspaceIdFolderRelation")
+  post                   Post[]                   @relation(name: "workspaceIdPostRelation")
+  postCategory           Category[]               @relation(name: "workspaceIdCategoryRelation")
+  postTag                Tag[]                    @relation(name: "workspaceIdTagRelation")
+  workspaceEmailTemplate WorkspaceEmailTemplate[] @relation(name: "workspaceIdEmailTemplate")
+  userRole               UserRole[]               @relation(name: "userRoleWorkspaceRelation")
+}
+
+model WorkspaceMembership {
+  id              String    @id @default(uuid())
+  user            User      @relation(name: "userIdMembershipRelation", fields: [userId], references: [id], onDelete: Cascade)
+  userId          String
+  workspace       Workspace @relation(name: "workspaceIdMembershipRelation", fields: [workspaceId], references: [id], onDelete: Cascade)
+  workspaceId     String
+  isOwner         Boolean   @default(false)
+  isAccepted      Boolean   @default(false)
+  invitationToken String?
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@unique([workspaceId, userId])
+}
+
+enum EmailTemplateType {
+  MEMBERSHIP
+  OTP_VERIFICATION
+  PASSWORD_RESET_REQUEST
+  WELCOME
+}
+
+model WorkspaceEmailTemplate {
+  id          String            @id @default(uuid())
+  type        EmailTemplateType @default(WELCOME)
+  workspaceId String
+  workspace   Workspace         @relation(name: "workspaceIdEmailTemplate", fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+
+  @@unique([type, workspaceId])
+}

@@ -1,0 +1,40 @@
+enum NotificationType {
+  FOLLOW
+  LIKE
+  COMMENT
+  REPLY
+  MENTION
+}
+
+model Notification {
+  id      String           @id @default(uuid())
+  message String
+  type    NotificationType
+  read    Boolean          @default(false)
+  userId  String           @unique
+  user    User             @relation(name: "notificationUserIdRelation", fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("notifications")
+}
+
+enum NotificationSettingsType {
+  GLOBAL
+  USER
+}
+model NotificationSettings {
+  id     String @id @default(uuid())
+  settingsType NotificationSettingsType
+  userId String?
+  user   User?   @relation(name: "notificationSettingsUserIdRelation", fields: [userId], references: [id], onDelete: Cascade)
+
+  notificationType      NotificationType
+  isEnabled Boolean          @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("notification_settings")
+}

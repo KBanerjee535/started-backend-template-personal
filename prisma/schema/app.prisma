@@ -1,0 +1,66 @@
+enum AppSettingKey {
+  SMTP_HOST
+  SMTP_PORT
+  SMTP_USER
+  SMTP_PASSWORD
+  APP_NAME
+  APP_URL
+  APP_LOGO
+  MAINTENANCE_MODE
+  SES_KEY
+  SES_SECRET
+  SES_REGION
+  OTHER
+}
+
+enum AppSettingGroup {
+  SES
+  SMTP
+  APP
+  OTHER
+}
+
+enum AppType {
+  WEB
+  MOBILE
+  BACKEND
+}
+
+enum ConfigDataType {
+  FILE
+  TEXT
+}
+
+enum EmailMethodEnum {
+  SES
+  SMTP
+}
+
+model AppSettings {
+  id             String           @id @default(uuid())
+  key            AppSettingKey
+  group          AppSettingGroup
+  appType        AppType          @default(WEB)
+  configDataType ConfigDataType   @default(TEXT)
+  fileKey        String?
+  value          String
+  description    String?
+  emailMethod    EmailMethodEnum?
+
+  isSecret  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Version {
+  id          String   @id @default(uuid())
+  version     String   @unique
+  name        String?
+  description String?
+  isActive    Boolean  @default(false)
+  releasedAt  DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("versions")
+}

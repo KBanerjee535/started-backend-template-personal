@@ -1,0 +1,1075 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type GetSetting {
+  id: String!
+  key: AppSettingKey!
+  value: String!
+  description: String
+  group: AppSettingGroup!
+  configDataType: ConfigDataType!
+  appType: AppType!
+  isSecret: Boolean
+  emailMethod: EmailMethodEnum
+}
+
+"""The available settings keys in the application"""
+enum AppSettingKey {
+  SMTP_HOST
+  SMTP_PORT
+  SMTP_USER
+  SMTP_PASSWORD
+  APP_NAME
+  APP_URL
+  APP_LOGO
+  MAINTENANCE_MODE
+  SES_KEY
+  SES_SECRET
+  SES_REGION
+  OTHER
+}
+
+enum AppSettingGroup {
+  SES
+  SMTP
+  APP
+  OTHER
+}
+
+enum ConfigDataType {
+  FILE
+  TEXT
+}
+
+enum AppType {
+  WEB
+  MOBILE
+  BACKEND
+}
+
+enum EmailMethodEnum {
+  SES
+  SMTP
+}
+
+type GetSettingsGroupWise {
+  group: AppSettingGroup!
+  settings: [GetSetting!]!
+}
+
+type GetSettingsAppWise {
+  appType: AppType!
+  appTypeGroup: [GetSettingsGroupWise!]!
+}
+
+type GetSettingsResponse {
+  settings: [GetSettingsAppWise!]!
+  emailMethod: EmailMethodEnum!
+}
+
+type UpdateSettingsResponse {
+  success: Boolean!
+  message: String!
+}
+
+type BaseListResponse {
+  totalPage: Float!
+  currentPage: Float!
+  perPage: Float!
+  totalRows: Float!
+}
+
+type RoleResponse {
+  title: String!
+  type: String!
+  editable: Boolean!
+  id: String!
+  description: String
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  deletedAt: DateTime
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type RoleListResponse {
+  role: [RoleResponse!]!
+  pagination: BaseListResponse!
+}
+
+type RoleCreateResponse {
+  id: String!
+}
+
+type PrivilegeResponse {
+  name: String!
+  group: String!
+  id: String!
+  type: privilegeType!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  deletedAt: DateTime
+}
+
+enum privilegeType {
+  BASE
+}
+
+type PrivilegeListResponse {
+  privilege: [PrivilegeResponse!]!
+}
+
+type RoleUpdateResponse {
+  id: String!
+}
+
+type RolePrivilegeResponse {
+  group: privilegeGroup!
+  name: privilegeName!
+  id: String!
+  type: privilegeType!
+}
+
+enum privilegeGroup {
+  POST
+  USER
+  ROLE
+  WORKSPACE
+  MEMBERSHIP
+  MEDIA
+  SUBSCRIPTION
+  APP_SETTINGS
+  USER_MANAGEMENT
+}
+
+enum privilegeName {
+  CREATE
+  READ
+  UPDATE
+  DELETE
+}
+
+type RoleGetResponse {
+  title: String!
+  type: String!
+  description: String
+  id: String!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  deletedAt: DateTime
+  privilege: [RolePrivilegeResponse!]!
+}
+
+type AssignRoleResponse {
+  success: Boolean!
+}
+
+type UnAssignRoleResponse {
+  success: Boolean!
+}
+
+type AssignedUser {
+  id: String!
+  name: String
+  email: String!
+}
+
+type AssignRoleUserResponse {
+  users: [AssignedUser!]!
+  pagination: BaseListResponse!
+}
+
+type AvailableForAssignUser {
+  id: String!
+  name: String
+  email: String!
+}
+
+type GetUserForAssignResponse {
+  users: [AvailableForAssignUser!]!
+  pagination: BaseListResponse!
+}
+
+type PostAuthor {
+  id: String!
+  name: String!
+}
+
+type PostResponse {
+  title: String!
+  content: String!
+  id: String!
+  published: Boolean!
+  author: PostAuthor!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  deletedAt: DateTime
+}
+
+type PostListResponse {
+  posts: [PostResponse!]!
+  pagination: BaseListResponse!
+}
+
+type UpdatePostResponse {
+  id: String!
+}
+
+type CreatePostResponse {
+  id: String!
+}
+
+type GetPostResponse {
+  id: String!
+  title: String!
+  content: String
+  published: Boolean
+  authorId: String
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  deletedAt: DateTime
+}
+
+type PlanInfo {
+  id: String!
+  feature: SubscriptionFeature
+  title: String!
+}
+
+enum SubscriptionFeature {
+  MEDIA
+  CUSTOM_ROLE
+}
+
+type CurrentUserWorkspace {
+  id: String!
+  name: String!
+}
+
+type ActiveSubscription {
+  id: String!
+  startDate: DateTime!
+  endDate: DateTime!
+  createdAt: DateTime!
+  planName: String!
+  planId: String!
+  planType: SubscriptionPlanType!
+  planInfo: [PlanInfo!]!
+}
+
+enum SubscriptionPlanType {
+  TRIAL
+  BASIC
+  PREMIUM
+  ULTIMATE
+  CUSTOM
+}
+
+type CurrentUserResponse {
+  email: String!
+  name: String
+  id: String!
+  profileImage: String
+  userType: String
+  sessionCount: Float!
+  workspace: [CurrentUserWorkspace!]!
+  activeSubscription: ActiveSubscription
+}
+
+type GetUserResponse {
+  email: String!
+  name: String
+  id: String!
+}
+
+type UpdateProfileResponse {
+  success: Boolean!
+}
+
+type GetUserRole {
+  id: String!
+  title: String!
+}
+
+type GetUserPermissionResponse {
+  roles: [GetUserRole!]!
+  privilege: [RolePrivilegeResponse!]!
+}
+
+type PassWordResetRequestResponse {
+  message: String!
+}
+
+type PassWordResetResponse {
+  message: String!
+}
+
+type LoginResponse {
+  token: String
+  refreshToken: String
+  id: String!
+  twoFA: Boolean
+}
+
+type SignupResponse {
+  id: String!
+}
+
+type VerifyEmailResponse {
+  token: String!
+  refreshToken: String!
+}
+
+type CreateWorkspaceResponse {
+  id: String!
+}
+
+type WorkSpaceResponse {
+  name: String!
+  id: String!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  deletedAt: DateTime
+}
+
+type ListWorkSpaceResponse {
+  workspace: [WorkSpaceResponse!]!
+  pagination: BaseListResponse!
+}
+
+type UpdateWorkspaceResponse {
+  id: String!
+}
+
+type SendInvitationResponse {
+  success: Boolean
+}
+
+type User {
+  id: String!
+  name: String
+  email: String!
+}
+
+type MembershipResponse {
+  id: String!
+  workspaceId: String!
+  isOwner: Boolean!
+  isAccepted: Boolean!
+  user: User!
+}
+
+type ListMembershipResponse {
+  memberships: [MembershipResponse!]!
+  pagination: BaseListResponse!
+}
+
+type FileResponse {
+  id: String!
+  name: String!
+  description: String
+  size: Int!
+  mimeType: String!
+  url: String!
+  folderId: String
+  authorId: String
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  deletedAt: DateTime
+  workspaceId: String
+}
+
+type ListMediaResponse {
+  file: [FileResponse!]!
+  pagination: BaseListResponse!
+}
+
+type GetFileResponse {
+  id: String!
+  name: String!
+  description: String
+  size: Int!
+  mimeType: String!
+  url: String!
+  folderId: String
+  authorId: String
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  deletedAt: DateTime
+  workspaceId: String
+  resizeImages: [GetFileResponse!]
+}
+
+type CreateFolderResponse {
+  id: String!
+  name: String!
+  parentId: String
+}
+
+type FileType {
+  id: String!
+  name: String!
+  description: String
+  size: Int!
+  mimeType: String!
+  url: String!
+  folderId: String
+  authorId: String
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  deletedAt: DateTime
+  workspaceId: String
+}
+
+type GetFolderResponse {
+  name: String!
+  id: String!
+  parentId: String
+  files: [FileType!]!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  deletedAt: DateTime
+}
+
+type FolderResponse {
+  name: String!
+  id: String!
+  parentId: String
+  subFoldersCount: Float!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  deletedAt: DateTime
+}
+
+type FolderListResponse {
+  folders: [FolderResponse!]!
+  pagination: BaseListResponse!
+}
+
+type SubscriptionPlanResponse {
+  id: String!
+  name: String!
+  description: String
+  price: Float!
+  currency: String!
+  durationDays: Float!
+  isActive: Boolean!
+  isActivatedForUser: Boolean!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  deletedAt: DateTime
+}
+
+type ListSubscriptionPlanResponse {
+  subscriptionPlans: [SubscriptionPlanResponse!]!
+  pagination: BaseListResponse!
+}
+
+type CreateSubscriptionPlanResponse {
+  id: String!
+  message: String!
+}
+
+type PlanInfoResponse {
+  id: String!
+  title: String!
+  description: String
+  feature: SubscriptionFeature
+  order: Float!
+  enabled: Boolean!
+  planId: String!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  deletedAt: DateTime
+}
+
+type ListPlanInfoResponse {
+  planInfoList: [PlanInfoResponse!]!
+  pagination: BaseListResponse!
+}
+
+type CreatePlanInfoResponse {
+  id: String!
+  message: String!
+}
+
+type UpdatePlanInfoResponse {
+  id: String!
+  message: String!
+}
+
+type DeletePlanInfoResponse {
+  success: Boolean!
+  message: String!
+}
+
+type DeletePlanResponse {
+  success: Boolean!
+  message: String!
+}
+
+type UpdateSubscriptionPlanResponse {
+  id: String!
+  message: String!
+}
+
+type CancelSubscriptionResponse {
+  success: Boolean!
+  message: String!
+}
+
+type PaymentInfoResponse {
+  planId: String!
+  planName: String!
+  duration: Float!
+  currentSubscriptionRemainingAmount: Float!
+  newSubscriptionAmount: Float!
+  totalAmountToPay: Float
+  currency: String
+  nextInstallmentDate: Float
+  extendedDays: Float
+  currentActivePlanId: String
+}
+
+type UserInfoForPayment {
+  name: String!
+  contact: String!
+}
+
+type PurchasePlanResponse {
+  transactionId: String
+  amount: Int
+  currency: String
+  prefill: UserInfoForPayment
+  message: String!
+}
+
+type CreateFeedbackResponse {
+  id: String!
+  message: String!
+}
+
+type FeedbackResponse {
+  id: String!
+  title: String!
+  description: String!
+  createdAt: DateTime!
+}
+
+type FeedbackListResponse {
+  feedbacks: [FeedbackResponse!]!
+  pagination: BaseListResponse!
+}
+
+type Query {
+  getSettings: GetSettingsResponse!
+  login(loginInput: LoginInput!): LoginResponse!
+  rateLimitGlobal: String!
+  listWorkSpace(listWorkspaceInput: ListWorkSpaceInput): ListWorkSpaceResponse!
+  listMemberships(listMembershipsInput: ListMembershipInput!): ListMembershipResponse!
+  roleList(roleListInput: RoleListInput): RoleListResponse!
+  listBasePrivilege: PrivilegeListResponse!
+  getRole(roleGetInput: RoleGetInput!): RoleGetResponse!
+  getPostList(getPostListInput: GetPostListInput): PostListResponse!
+  getPost(getPostInput: GetPostInput!): GetPostResponse
+  getUsers(getUsersInput: GetUsersInput): [GetUserResponse!]!
+  currentUser: CurrentUserResponse!
+  getUserPermission: GetUserPermissionResponse!
+  listMedia(listMediaInput: ListMediaInput): ListMediaResponse!
+  getFile(getFileInput: GetFileInput): GetFileResponse
+  getFolder(getFolderInput: GetFolderInput!): GetFolderResponse!
+  listFolder(listFolderInput: ListFolderInput): FolderListResponse!
+  linkFileToFolder(fileFolderLinkInput: FileFolderLinkInput!): Boolean!
+  listSubscriptionPlan(listSubscriptionPlanInput: ListSubscriptionPlanInput!): ListSubscriptionPlanResponse!
+  listPlanInfo(listPlanInfoInput: ListPlanInfoInput!): ListPlanInfoResponse!
+  paymentInfo(planId: String!): PaymentInfoResponse!
+  getFeedbackList(feedbackListInput: FeedbackListInput!): FeedbackListResponse!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+input ListWorkSpaceInput {
+  page: Int
+  pageSize: Int
+  orderBy: Order = DESC
+  fromStash: Boolean = false
+  name: String
+  authorId: String
+  orderByField: workspaceOrderByField = createdAt
+}
+
+enum Order {
+  ASC
+  DESC
+}
+
+enum workspaceOrderByField {
+  createdAt
+  name
+}
+
+input ListMembershipInput {
+  page: Int
+  pageSize: Int
+  orderBy: Order = DESC
+  fromStash: Boolean = false
+  search: String
+  orderByField: membershipListOrderByField = createdAt
+  workspaceId: String
+}
+
+enum membershipListOrderByField {
+  createdAt
+  isOwner
+  isAccepted
+}
+
+input RoleListInput {
+  page: Int
+  pageSize: Int
+  orderBy: Order = DESC
+  fromStash: Boolean = false
+  title: String
+  orderByField: roleOrderByField = title
+}
+
+enum roleOrderByField {
+  createdAt
+  title
+}
+
+input RoleGetInput {
+  id: String!
+}
+
+input GetPostListInput {
+  page: Int
+  pageSize: Int
+  orderBy: Order = DESC
+  fromStash: Boolean = false
+  title: String
+  authorId: String
+  orderByField: orderByField = id
+}
+
+enum orderByField {
+  id
+  title
+  authorId
+  published
+}
+
+input GetPostInput {
+  id: String!
+}
+
+input GetUsersInput {
+  search: String
+}
+
+input ListMediaInput {
+  page: Int
+  pageSize: Int
+  orderBy: Order = DESC
+  fromStash: Boolean = false
+  orderByField: mediaOrderByField = createdAt
+}
+
+enum mediaOrderByField {
+  createdAt
+  updatedAt
+  size
+}
+
+input GetFileInput {
+  id: String!
+  fromStash: Boolean
+}
+
+input GetFolderInput {
+  id: String!
+}
+
+input ListFolderInput {
+  page: Int
+  pageSize: Int
+  orderBy: Order = DESC
+  fromStash: Boolean = false
+  name: String
+  orderByField: FolderOrderByField = id
+  parentId: String
+}
+
+enum FolderOrderByField {
+  id
+  name
+  authorId
+}
+
+input FileFolderLinkInput {
+  fileId: String!
+  folderId: String!
+}
+
+input ListSubscriptionPlanInput {
+  page: Int
+  pageSize: Int
+  orderBy: Order = DESC
+  fromStash: Boolean = false
+  name: String
+  orderByField: subscriptionPlanOrderByField = createdAt
+}
+
+enum subscriptionPlanOrderByField {
+  createdAt
+  name
+  price
+}
+
+input ListPlanInfoInput {
+  page: Int
+  pageSize: Int
+  orderBy: Order = DESC
+  fromStash: Boolean = false
+  title: String
+  planId: String!
+  orderByField: planInfoOrderByField = createdAt
+}
+
+enum planInfoOrderByField {
+  createdAt
+  title
+}
+
+input FeedbackListInput {
+  page: Int
+  pageSize: Int
+  orderBy: Order = DESC
+  fromStash: Boolean = false
+  title: String
+  orderByField: FeedbackListOrderByField
+}
+
+enum FeedbackListOrderByField {
+  title
+  createdAt
+}
+
+type Mutation {
+  updateSettings(updateSettingsInput: UpdateSettingsInput!): UpdateSettingsResponse!
+  requestPasswordReset(passwordReset: PasswordResetRequestInput!): PassWordResetRequestResponse!
+  resetPassword(resetPassword: PasswordResetInput!): PassWordResetResponse!
+  signup(signupInput: SignupInput!): SignupResponse!
+  verifyEmail(verifyEmailInput: VerifyEmailInput!): VerifyEmailResponse!
+  refreshAccessToken(refreshAccessTokenInput: RefreshAccessTokenInput!): VerifyEmailResponse!
+  verifyOtp(otpLoginInput: OtpLoginInput!): LoginResponse!
+  rateLimitSkip: String!
+  rateLimitCustomize: String!
+  createWorkspace(createWorkspaceInput: CreateWorkspaceInput!): CreateWorkspaceResponse!
+  updateWorkspace(updateWorkspaceInput: UpdateWorkspaceInput!): UpdateWorkspaceResponse!
+  deleteWorkSpace(deleteWorkspaceInput: WorkspaceDeleteInput): Boolean!
+  restoreWorkSpace(restoreWorkspaceInput: WorkspaceRestoreInput): Boolean!
+  sendInvitation(sendInvitationInput: SendInvitationInput!): SendInvitationResponse!
+  acceptInvitation(acceptInvitationInput: AcceptInvitationInput!): Boolean!
+  deleteMembership(membershipDeleteInput: MembershipDeleteInput): Boolean!
+  restoreMembership(membershipDeleteInput: MemberShipRestoreInput): Boolean!
+  createRole(roleCreateInput: RoleCreateInput!): RoleCreateResponse!
+  updateRole(roleUpdateInput: RoleUpdateInput!): RoleUpdateResponse!
+  deleteRole(roleDeleteInput: RoleDeleteInput): Boolean!
+  assignRole(assignRoleInput: AssignRoleInput!): AssignRoleResponse!
+  unAssignRole(unAssignRoleInput: UnAssignRoleInput!): UnAssignRoleResponse!
+  getAssignUsers(assignRoleUserInput: AssignRoleUserInput!): AssignRoleUserResponse!
+  getUsersForAssign(assignRoleUserInput: GetUserForAssignInput!): GetUserForAssignResponse!
+  createPost(createPostInput: CreatePostInput!): CreatePostResponse!
+  updatePost(postId: String!, updatePostInput: UpdatePostInput!): UpdatePostResponse!
+  deletePost(postDeleteInput: PostDeleteInput): Boolean!
+  restore(postRestoreInput: PostRestoreInput): Boolean!
+  updateProfile(updateProfileInput: UpdateProfileInput): UpdateProfileResponse!
+  deleteFile(fileDeleteInput: FileDeleteInput): Boolean!
+  resizeFile(resizeFileInput: ResizeFileInput): JSON!
+  createFolder(createFolderInput: CreateFolderInput): CreateFolderResponse!
+  deleteFolder(folderDeleteInput: DeleteFolderInput): Boolean!
+  updateFolder(updateFolderInput: UpdateFolderInput!): Boolean!
+  createSubscriptionPlan(input: CreateSubscriptionPlanInput!): CreateSubscriptionPlanResponse!
+  createPlanInfo(input: CreatePlanInfoInput!): CreatePlanInfoResponse!
+  updateSubscriptionPlan(input: UpdateSubscriptionPlanInput!): UpdateSubscriptionPlanResponse!
+  updatePlanInfo(input: UpdatePlanInfoInput!): UpdatePlanInfoResponse!
+  deletePlanInfo(deletePlanInfoInput: DeletePlanInfoInput!): DeletePlanInfoResponse!
+  deletePlan(deletePlanInput: DeletePlanInput!): DeletePlanResponse!
+  cancelSubscription(planId: String!): CancelSubscriptionResponse!
+  purchaseSubscriptionPlan(purchasePlanInput: PurchasePlanInput!): PurchasePlanResponse!
+  createFeedback(createFeedbackInput: CreateFeedbackInput!): CreateFeedbackResponse!
+}
+
+input UpdateSettingsInput {
+  settings: [UpdateSetting!]!
+  emailMethod: EmailMethodEnum!
+}
+
+input UpdateSetting {
+  id: String!
+  key: AppSettingKey!
+  group: AppSettingGroup!
+  value: String!
+  description: String
+  appType: AppType!
+  configDataType: ConfigDataType!
+  isSecret: Boolean = false
+}
+
+input PasswordResetRequestInput {
+  email: String!
+}
+
+input PasswordResetInput {
+  password: String!
+}
+
+input SignupInput {
+  name: String
+  email: String!
+  password: String!
+}
+
+input VerifyEmailInput {
+  token: String!
+}
+
+input RefreshAccessTokenInput {
+  refreshToken: String!
+}
+
+input OtpLoginInput {
+  email: String!
+  otp: Float!
+}
+
+input CreateWorkspaceInput {
+  name: String!
+}
+
+input UpdateWorkspaceInput {
+  id: String!
+  name: String!
+}
+
+input WorkspaceDeleteInput {
+  id: String!
+  fromStash: Boolean
+}
+
+input WorkspaceRestoreInput {
+  id: String!
+}
+
+input SendInvitationInput {
+  userId: String!
+  workspaceId: String!
+}
+
+input AcceptInvitationInput {
+  token: String!
+  accept: Boolean!
+}
+
+input MembershipDeleteInput {
+  id: String!
+  fromStash: Boolean
+}
+
+input MemberShipRestoreInput {
+  id: String!
+}
+
+input RoleCreateInput {
+  title: String!
+  description: String
+  privileges: [String!]!
+}
+
+input RoleUpdateInput {
+  id: String!
+  title: String!
+  description: String
+  createPrivileges: [String!]!
+  removePrivileges: [String!]!
+}
+
+input RoleDeleteInput {
+  id: String!
+  fromStash: Boolean
+}
+
+input AssignRoleInput {
+  roleId: String!
+  userId: String!
+}
+
+input UnAssignRoleInput {
+  roleId: String!
+  userId: String!
+}
+
+input AssignRoleUserInput {
+  roleId: String!
+  search: String
+  page: Int
+  pageSize: Int
+  orderBy: AssignedUserOrder = DESC
+}
+
+enum AssignedUserOrder {
+  ASC
+  DESC
+}
+
+input GetUserForAssignInput {
+  roleId: String!
+  search: String
+  page: Int
+  pageSize: Int
+  orderBy: GetUserForAssignOrder = DESC
+}
+
+enum GetUserForAssignOrder {
+  ASC
+  DESC
+}
+
+input CreatePostInput {
+  title: String!
+  content: String
+  published: Boolean! = false
+  authorId: String
+}
+
+input UpdatePostInput {
+  title: String
+  content: String
+  published: Boolean! = false
+  authorId: String
+}
+
+input PostDeleteInput {
+  id: String!
+  fromStash: Boolean
+}
+
+input PostRestoreInput {
+  id: String!
+}
+
+input UpdateProfileInput {
+  name: String
+  password: String
+}
+
+input FileDeleteInput {
+  id: String!
+  fromStash: Boolean
+}
+
+"""
+The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSON
+
+input ResizeFileInput {
+  id: String!
+  resizeOptions: ImageResizeOptions!
+}
+
+input ImageResizeOptions {
+  width: Int!
+  height: Int
+  left: Int
+  top: Int
+}
+
+input CreateFolderInput {
+  name: String!
+  parentId: String
+}
+
+input DeleteFolderInput {
+  id: String!
+  fromStash: Boolean
+}
+
+input UpdateFolderInput {
+  id: String!
+  name: String
+  parentId: String
+}
+
+input CreateSubscriptionPlanInput {
+  name: String!
+  description: String
+  price: Float!
+  currency: String
+  durationDays: Float!
+  isActive: Boolean = true
+}
+
+input CreatePlanInfoInput {
+  title: String!
+  description: String
+  feature: SubscriptionFeature
+  enabled: Boolean
+  planId: String!
+}
+
+input UpdateSubscriptionPlanInput {
+  id: String!
+  name: String!
+  description: String
+  price: Float!
+  currency: String
+  durationDays: Float!
+  isActive: Boolean = true
+}
+
+input UpdatePlanInfoInput {
+  id: String!
+  title: String!
+  description: String
+  feature: SubscriptionFeature
+  enabled: Boolean
+  planId: String!
+}
+
+input DeletePlanInfoInput {
+  id: String!
+  fromStash: Boolean
+}
+
+input DeletePlanInput {
+  id: String!
+  fromStash: Boolean
+}
+
+input PurchasePlanInput {
+  planId: String!
+  paymentGateway: PaymentGateway
+  currency: String
+  duration: Float!
+  amount: Float
+}
+
+enum PaymentGateway {
+  STRIPE
+  PAYPAL
+  RAZORPAY
+}
+
+input CreateFeedbackInput {
+  title: String!
+  description: String!
+}
